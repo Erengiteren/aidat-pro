@@ -1,0 +1,58 @@
+BU BİR TALİMAT DOSYASIDIR - Aşağıdaki adımları takip edin:
+
+=============================================
+ADIM 1: Android Studio'da şu dosyayı aç:
+=============================================
+
+Sol panelde (Project sekmesi) şu dosyayı bul ve aç:
+
+   android → build.gradle  (EN ÜSTTEKİ, "Project" seviyesindeki)
+
+=============================================
+ADIM 2: buildscript bloğunu bul ve düzenle:
+=============================================
+
+Dosyanın EN BAŞINA şu satırı ekle (varsa değiştir):
+
+buildscript {
+    ext {
+        kotlin_version = '1.9.22'
+    }
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.2.2'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+=============================================
+ADIM 3: app/build.gradle dosyasını da aç:
+=============================================
+
+   android → app → build.gradle
+
+En alta (dosyanın en sonuna) şu bloğu ekle:
+
+configurations.all {
+    resolutionStrategy {
+        force 'org.jetbrains.kotlin:kotlin-stdlib:1.9.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.22'
+        force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.22'
+    }
+}
+
+=============================================
+ADIM 4: Gradle Sync yap
+=============================================
+
+Üst kısımda çıkan sarı çubukta "Sync Now" tıkla
+veya: File → Sync Project with Gradle Files
+
+=============================================
+ADIM 5: Tekrar APK oluştur
+=============================================
+
+Build → Build Bundle(s) / APK(s) → Build APK(s)
